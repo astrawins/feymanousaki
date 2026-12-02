@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.feymanousaki.gr/sitemap.xml

@@ -1,0 +1,88 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/el/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/",
+      "destination": "/en/parexomenes-ipiresies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/it/servizi-offerti/",
+      "destination": "/it/parexomenes-ipiresies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/contact/",
+      "destination": "/en/epikoinwnia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/it/contatti/",
+      "destination": "/it/epikoinwnia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ypiresies/grafologia/",
+      "destination": "/dikastiki-grafologia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ypiresies/",
+      "destination": "/parexomenes-ipiresies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ypiresies/:path+/",
+      "destination": "/parexomenes-ipiresies/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}
