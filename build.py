@@ -167,6 +167,8 @@ write(HUB,'Δικαστικός Γραφολόγος σε όλη την Ελλά
 chips='<p class="area-links reveal">'+''.join(f'<a href="{area_url(a[0])}" lang="el">{a[1]}</a>' for a in AREAS)+f'<a href="{HUB}" lang="el">Περιοχές εξυπηρέτησης</a></p>'
 index=DIST/'index.html';source=index.read_text();assert '__AREA_CHIPS__' in source;source=source.replace('__AREA_CHIPS__',chips);source=source.replace('<section class="section wrap" id="ipiresies">','<span id="grafiologia"></span><section class="section wrap" id="ipiresies">');index.write_text(source)
 redirects={'/el/':'/','/en/services/':'/en/parexomenes-ipiresies/','/it/servizi-offerti/':'/it/parexomenes-ipiresies/','/en/contact/':'/en/epikoinwnia/','/it/contatti/':'/it/epikoinwnia/','/ypiresies/grafologia/':'/dikastiki-grafologia/','/ypiresies/':'/parexomenes-ipiresies/'}
+# The old WordPress site served Greek pages under /el/<slug>/ (still used by ads and old links).
+redirects.update({f'/el/{d.name}/':f'/{d.name}/' for d in sorted(DIST.iterdir()) if d.is_dir() and d.name not in ('el','en','it','assets','ypiresies') and (d/'index.html').exists()})
 (DIST/'_redirects').write_text('\n'.join(f'{a} {b} 301' for a,b in redirects.items())+'\n')
 # GitHub Pages has no server redirects: each old URL gets a bridge page (meta refresh + canonical).
 for a,b in redirects.items():
